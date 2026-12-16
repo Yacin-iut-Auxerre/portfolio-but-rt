@@ -1,0 +1,8 @@
+# Fichiers créés par Windows, macOS, Office et les éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+.vscode/
+.idea/
+.claude/

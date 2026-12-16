@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lettre de motivation | Portfolio BUT R&amp;T</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <main>
+
+    <header class="entete">
+      <h1>Lettre de motivation</h1>
+    </header>
+
+    <!-- Pour changer la lettre : remplacer assets/documents/lettre-motivation.pdf
+         en gardant le même nom. -->
+    <div class="lettre">
+      <div class="enveloppe">
+        <div class="feuille">
+          <iframe class="apercu" src="../assets/documents/lettre-motivation.pdf#toolbar=0&navpanes=0&view=Fit" title="Aperçu de la lettre de motivation"></iframe>
+        </div>
+      </div>
+
+      <div class="carte-postale papier">
+        <!-- Timbre dessiné -->
+        <svg class="timbre" viewBox="0 0 84 100" aria-hidden="true">
+          <rect x="3" y="3" width="78" height="94" fill="#fff" stroke="#e4daf2" stroke-width="6" stroke-dasharray="0.1 9" stroke-linecap="round"/>
+          <rect x="10" y="10" width="64" height="80" fill="#3a2c52"/><circle cx="56" cy="30" r="10" fill="#f3c9a2"/>
+          <path d="M10 66q18-18 34-6t30-8v38H10Z" fill="#8d6be8"/><path d="M10 78q20-10 36-2t28-4v18H10Z" fill="#54417c"/>
+        </svg>
+        <dl class="infos">
+          <dt>Entreprise</dt>
+          <dd><mark>Nom de l'entreprise</mark></dd>
+          <dt>Poste visé</dt>
+          <dd><mark>Intitulé exact de l'offre</mark></dd>
+          <dt>Pourquoi cette offre</dt>
+          <dd><mark>Une ou deux phrases</mark></dd>
+        </dl>
+        <div class="boutons">
+          <a class="bouton" href="../assets/documents/lettre-motivation.pdf" target="_blank">Ouvrir la lettre</a>
+          <a class="bouton bouton--clair" href="../assets/documents/lettre-motivation.pdf" download>Télécharger</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

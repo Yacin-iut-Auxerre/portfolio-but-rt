@@ -1,0 +1,614 @@
+/* ==========================================================
+   pages.css : styles propres à certaines pages
+   1. Accueil      2. CV          3. Lettre
+   4. Recherche    5. Portfolio   6. Fiches
+   ========================================================== */
+
+
+/* 1. ACCUEIL : le bureau, la nuit ----------------------------- */
+
+.accueil { max-width: 1320px; padding-top: clamp(1.75rem, 5vh, 3.5rem); }
+
+.accueil__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.accueil__intro { max-width: 36ch; margin: 0 0 0.4rem; font-size: 1.15rem; }
+
+.scene { --x: 0; position: relative; }
+.scene svg.piece { display: block; width: 100%; height: auto; overflow: visible; }
+.scene text { font-family: var(--titre); }
+
+.scene .terminal text { font: 600 15px Consolas, "Courier New", monospace; }
+
+/* Objets cliquables : ils se soulèvent au survol */
+.scene a, .scene [data-interrupteur] { cursor: pointer; outline: none; }
+.objet { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.45s var(--doux); }
+.scene a:hover .objet, .scene a:focus-visible .objet { transform: translateY(-9px) rotate(-1.5deg); }
+
+/* Étiquettes */
+.etiquette rect { fill: #e4daf2; transition: fill 0.25s; }
+.etiquette text { fill: #231a35; font-size: 19px; text-anchor: middle; }
+.scene a:hover .etiquette rect, .scene a:focus-visible .etiquette rect { fill: var(--lampe); }
+
+/* Classeurs sur l'étagère */
+.dos text { font-size: 18px; }
+.scene a:hover .dos, .scene a:focus-visible .dos { transform: translateY(-16px); }
+
+/* Paysage : chaque couche bouge à sa vitesse */
+.loin, .pres { transition: transform 0.6s ease-out; }
+.loin { transform: translateX(calc(var(--x) * -5px)); }
+.pres { transform: translateX(calc(var(--x) * -13px)); }
+
+.etoile { animation: scintiller 4s ease-in-out infinite; }
+.etoile:nth-child(2n) { animation-delay: -1.5s; }
+.etoile:nth-child(3n) { animation-delay: -2.8s; }
+@keyframes scintiller { 50% { opacity: 0.25; } }
+
+.veille { animation: eteindre 14s steps(1) infinite; }
+.veille:nth-child(2n) { animation-delay: -6s; }
+@keyframes eteindre { 60%, 85% { fill: #2e2449; } }
+
+.vapeur path { stroke-dasharray: 40 60; animation: vapeur 5s linear infinite; }
+.vapeur path:nth-child(2) { animation-delay: -2.4s; }
+@keyframes vapeur { from { stroke-dashoffset: 0; opacity: 0; } 30%, 70% { opacity: 0.75; } to { stroke-dashoffset: -100; opacity: 0; } }
+
+.diode { animation: diode 1.9s steps(1) infinite; }
+.diode:nth-child(2) { animation-delay: -0.6s; }
+.diode:nth-child(3) { animation-delay: -1.3s; }
+@keyframes diode { 50%, 62% { opacity: 0.2; } 74% { opacity: 1; } 82% { opacity: 0.2; } }
+
+.curseur { animation: diode 1.2s steps(1) infinite; }
+
+.halo { opacity: var(--lumiere); transition: opacity 0.6s; }
+.ampoule { fill: color-mix(in srgb, #ffe3c6 calc(var(--lumiere) * 100%), #5d4a82); transition: fill 0.4s; }
+.bras { transition: transform 0.4s var(--doux); transform-box: fill-box; transform-origin: 100% 100%; }
+.scene [data-interrupteur]:hover .bras { transform: rotate(-3deg); }
+.scene [data-interrupteur]:focus-visible .abat { stroke: #fff; stroke-width: 3; }
+
+/* Le bureau continue sous le dessin : les trois textes sont dans ses tiroirs */
+.bureau {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  padding: 22px;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.45), transparent 60px),
+    url("../assets/images/grain.svg") 0 0 / 240px 240px,
+    #2c2140;
+  background-blend-mode: normal, soft-light, normal;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 30px 50px rgb(0 0 0 / 0.4);
+}
+
+/* Les pieds du bureau */
+.bureau::before, .bureau::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 30px;
+  height: 64px;
+  background: linear-gradient(#241a36, #171122);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+.bureau::before { left: 34px; }
+.bureau::after { right: 34px; }
+.accueil { padding-bottom: 9rem; }
+
+.tiroir {
+  position: relative;
+  padding: 3.4rem 2rem 2rem;
+  border-radius: 8px;
+  background: linear-gradient(rgb(255 255 255 / 0.07), transparent 30%), var(--bois);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.5);
+}
+
+.tiroir h2 { margin-bottom: 0.9rem; }
+.tiroir--grand { grid-row: span 2; display: flex; flex-direction: column; justify-content: end; padding-top: 6rem; }
+.tiroir--grand h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.tiroir--grand p { font-size: 1.15rem; }
+
+/* Poignée */
+.tiroir::before {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  left: 50%;
+  width: 92px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(#f3d9bd, #a97f63);
+  box-shadow: 0 5px 8px rgb(0 0 0 / 0.45);
+  transition: translate 0.35s var(--doux), box-shadow 0.35s;
+}
+.tiroir:hover::before { translate: -50% 4px; box-shadow: 0 10px 14px rgb(0 0 0 / 0.45); }
+
+/* Plan du site en liste, uniquement sur téléphone */
+.schema__liste { display: none; }
+
+@media (max-width: 700px) {
+  /* Le dessin garde une taille lisible et se parcourt du doigt */
+  .scene { margin-inline: calc(var(--marge-page) * -1); overflow-x: auto; scrollbar-width: none; }
+  .scene svg.piece { width: 800px; max-width: none; }
+  .bureau { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--marge-page) * -0.5); padding: 14px; }
+  .tiroir { padding: 3.2rem 1.4rem 1.6rem; }
+  .tiroir--grand { padding-top: 4rem; }
+  .schema__liste { display: grid; gap: 4px; margin: 1.5rem 0 2rem; padding: 0; list-style: none; }
+  .schema__liste a {
+    display: block;
+    padding: 0.8rem 1.2rem;
+    border-radius: 3px 8px 8px 3px;
+    border-left: 7px double var(--lampe);
+    background: var(--bois);
+    color: var(--texte);
+    font-family: var(--titre);
+    text-decoration: none;
+  }
+}
+
+
+/* 2. CV : deux feuilles scotchées au mur ----------------------- */
+
+.documents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.document + .document { margin-top: 7rem; }
+.document p { margin-top: 0.6rem; color: var(--texte-doux); }
+
+.feuille {
+  margin-top: 3rem;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 26px 50px rgb(0 0 0 / 0.5);
+  rotate: -2deg;
+  transition: rotate 0.6s var(--doux), scale 0.6s var(--doux);
+}
+
+.document + .document .feuille { rotate: 1.6deg; }
+.feuille:hover, .document + .document .feuille:hover { rotate: 0deg; scale: 1.02; }
+.apercu { display: block; width: 100%; aspect-ratio: 210 / 297; border: 0; background: #fff; }
+
+
+/* 3. LETTRE : la feuille sort de son enveloppe ----------------- */
+
+.lettre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* Enveloppe dessinée derrière et devant la feuille */
+.enveloppe { position: relative; padding: 0 2.2rem 5rem; }
+.enveloppe::before, .enveloppe::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  border-radius: 0 0 8px 8px;
+}
+.enveloppe::before { background: #4b3877; }
+.enveloppe::after {
+  height: 40%;
+  background: linear-gradient(170deg, #8d6be8, #6f50c4);
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.enveloppe .feuille { position: relative; margin: 0; rotate: 0deg; transition: translate 0.7s var(--doux); }
+.enveloppe:hover .feuille { translate: 0 -22px; rotate: 0deg; scale: 1; }
+
+/* Carte postale posée par-dessus */
+.carte-postale {
+  position: relative;
+  z-index: 2;
+  margin-left: -2.5rem;
+  padding: 2.5rem 2.25rem 2.25rem;
+  rotate: 2deg;
+  border-radius: 4px;
+  box-shadow: 0 22px 44px rgb(0 0 0 / 0.5);
+}
+
+.timbre { position: absolute; top: 1.4rem; right: 1.4rem; width: 84px; rotate: 4deg; }
+
+.infos { margin: 0; }
+.infos dt { color: var(--texte-doux); font-size: 0.95rem; }
+.infos dd { margin: 0.2rem 0 1.4rem; font-size: 1.12rem; font-weight: 600; }
+.infos dd:last-child { margin-bottom: 0; }
+.carte-postale .infos dd { padding-bottom: 0.5rem; border-bottom: 1px solid var(--trait); }
+.carte-postale .infos dt:first-child, .carte-postale .infos dt:first-child + dd { margin-right: 7rem; }
+
+@media (max-width: 700px) {
+  .documents, .lettre { grid-template-columns: minmax(0, 1fr); }
+  .document + .document { margin-top: 0; }
+  /* Les téléphones affichent mal un PDF intégré : on garde les boutons */
+  .feuille, .enveloppe { display: none; }
+  .document { padding: 1.5rem; border-radius: 12px; background: var(--nuit-3); }
+  .carte-postale { margin: 0; rotate: 0deg; }
+}
+
+
+/* 4. RECHERCHE : des notes reliées par un fil ------------------ */
+
+.tableau { position: relative; display: grid; gap: 4.5rem; }
+
+.fil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.fil path {
+  fill: none;
+  stroke: var(--lampe);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 5px 3px rgb(0 0 0 / 0.5));
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.note {
+  position: relative;
+  width: min(100%, 600px);
+  padding: 3rem 2.25rem 2.25rem;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.42);
+  transition: rotate 0.5s var(--doux);
+}
+
+.note:not(.papier) { background: var(--nuit-3); }
+
+.note h2 { margin-bottom: 1.25rem; }
+.note:nth-of-type(odd) { rotate: -1.2deg; }
+.note:nth-of-type(even) { justify-self: end; rotate: 1.4deg; }
+.note:hover { rotate: 0deg; }
+
+.epingle {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3e6, var(--lampe) 40%, #b37d58);
+  box-shadow: 3px 8px 6px rgb(0 0 0 / 0.45);
+}
+
+/* Le mail : bord rayé d'un courrier par avion */
+.note--mail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  padding: 9px;
+  background: repeating-linear-gradient(135deg, #8d6be8 0 14px, transparent 14px 26px, #f3c9a2 26px 40px, transparent 40px 52px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* La stratégie : papier quadrillé */
+.quadrille {
+  background:
+    linear-gradient(rgb(90 59 176 / 0.12) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgb(90 59 176 / 0.12) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--papier);
+}
+
+
+/* 5. PORTFOLIO : quatre classeurs qui s'ouvrent ---------------- */
+
+.fiches {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: clamp(400px, 58vh, 540px);
+  margin: 0 0 6.5rem;
+  padding: 0 14px;
+  list-style: none;
+  position: relative;
+}
+
+/* La planche qui les porte */
+.fiches::after {
+  content: "";
+  position: absolute;
+  inset: 100% -10px auto;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.2), transparent 20%, rgb(0 0 0 / 0.35)), var(--bois);
+  box-shadow: 0 24px 34px rgb(0 0 0 / 0.5);
+}
+
+.fiches li { flex: 1; min-width: 0; height: 94%; transition: flex-grow 0.65s var(--doux); }
+.fiches li:nth-child(1) { --fond: #7656cf; height: 100%; }
+.fiches li:nth-child(2) { --fond: #3b2d5c; }
+.fiches li:nth-child(3) { --fond: #5a4189; height: 98%; }
+.fiches li:nth-child(4) { --fond: #2c2246; height: 91%; }
+
+.fiches a {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.17), transparent 9%, transparent 78%, rgb(0 0 0 / 0.3)),
+    var(--fond);
+  color: #f3ecf7;
+  text-decoration: none;
+}
+
+.fiches__numero {
+  position: absolute;
+  top: 1.3rem;
+  left: 1.5rem;
+  font-family: var(--titre);
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--lampe);
+}
+
+.fiches h2 {
+  position: absolute;
+  left: 1.35rem;
+  bottom: 1.6rem;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Contenu visible quand le classeur est ouvert */
+.fiches__motif, .fiches__texte { position: absolute; opacity: 0; transition: opacity 0.25s, translate 0.6s var(--doux); }
+.fiches__motif { top: 1.5rem; right: 1.75rem; width: min(230px, 44%); min-width: 170px; translate: 30px 0; }
+.fiches__texte { right: 1.75rem; bottom: 1.8rem; width: 225px; font-size: 1.12rem; line-height: 1.45; translate: 0 16px; }
+
+/* Ouvert : celui qu'on survole, sinon le premier */
+.fiches li:is(:hover, :focus-within),
+.fiches:not(:hover, :focus-within) li:first-child { flex-grow: 3.4; }
+
+.fiches li:is(:hover, :focus-within) :is(.fiches__motif, .fiches__texte),
+.fiches:not(:hover, :focus-within) li:first-child :is(.fiches__motif, .fiches__texte) {
+  opacity: 1;
+  translate: none;
+  transition-delay: 0.18s;
+}
+
+.annexes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: start; }
+.annexe { padding: 2.5rem 2.25rem; }
+.annexe h2 { margin-bottom: 1rem; }
+.annexe--tableau { rotate: -1deg; border-radius: 3px; box-shadow: 0 20px 40px rgb(0 0 0 / 0.45); }
+
+/* La vidéo : un petit téléviseur */
+.annexe--video {
+  margin-top: 3.5rem;
+  border-radius: 26px;
+  background: radial-gradient(120% 100% at 50% 0, #392c57, #1a1428);
+  box-shadow: inset 0 0 0 10px #54417c, inset 0 0 40px 10px rgb(0 0 0 / 0.5), 0 24px 44px rgb(0 0 0 / 0.5);
+  padding: 2.75rem;
+  position: relative;
+}
+.annexe--video::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 110px;
+  height: 62px;
+  translate: -50% 0;
+  background: linear-gradient(to top right, transparent 48%, #8d6be8 48% 52%, transparent 52%) right / 50% 100% no-repeat,
+              linear-gradient(to top left, transparent 48%, #8d6be8 48% 52%, transparent 52%) left / 50% 100% no-repeat;
+}
+
+@media (max-width: 700px) {
+  .fiches { flex-direction: column; align-items: stretch; height: auto; padding: 0; margin-bottom: 4rem; }
+  .fiches li, .fiches li:nth-child(n) { height: auto; flex: none; }
+  .fiches a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 84px; gap: 0.3rem 0.8rem; align-items: center; padding: 1.4rem 1.2rem; border-radius: 6px; }
+  .fiches a > * { position: static; opacity: 1 !important; translate: none !important; }
+  .fiches h2 { writing-mode: initial; rotate: none; font-size: 1.35rem; }
+  .fiches__texte { grid-area: 2 / 2; width: auto; font-size: 1rem; }
+  .fiches__motif { grid-area: 1 / 3 / 3; width: 84px; min-width: 0; }
+  .annexes { grid-template-columns: minmax(0, 1fr); }
+  .annexe { padding: 1.75rem 1.5rem; }
+  .annexe--video { padding: 2.25rem; }
+}
+
+
+/* 6. FICHES : l'intérieur d'un classeur ------------------------- */
+
+.fiche-tete, .profil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 260px);
+  gap: 2rem 3rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+.fiche-tete > div, .profil > div { padding-bottom: 2.5rem; }
+
+/* La photo de la fiche 1 : un polaroïd */
+.profil img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 12px 12px 46px;
+  background: var(--papier);
+  box-shadow: 0 18px 36px rgb(0 0 0 / 0.5);
+  rotate: 3deg;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2rem;
+  transition: rotate 0.5s var(--doux);
+}
+.profil img:hover { rotate: 0deg; }
+
+/* Intercalaires (créés par script.js) */
+.intercalaires { display: flex; gap: 4px; padding-left: 2.75rem; }
+.intercalaires a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 10px 10px 0 0;
+  background: #463568;
+  color: #d9cff0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: translate 0.3s var(--doux), background 0.3s;
+  translate: 0 6px;
+}
+.intercalaires b { font-family: var(--titre); font-weight: 400; font-size: 1.2rem; }
+.intercalaires a:hover { translate: 0 0; background: #5d4a8a; color: #fff; }
+.intercalaires a[aria-current] { translate: 0 1px; background: var(--nuit-2); color: var(--lampe); }
+
+.classeur {
+  position: relative;
+  padding: 3rem clamp(1.25rem, 4vw, 3.5rem) 2rem clamp(3.25rem, 7vw, 5.5rem);
+  border-radius: 14px;
+  background:
+    radial-gradient(rgb(199 181 244 / 0.11) 1.2px, transparent 1.4px) 0 0 / 24px 24px,
+    var(--nuit-2);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+}
+
+/* Perforations */
+.classeur::before {
+  content: "";
+  position: absolute;
+  inset: 40px auto 40px clamp(0.9rem, 2.2vw, 1.8rem);
+  width: 20px;
+  background: radial-gradient(circle at 50% 10px, var(--nuit) 8.5px, rgb(199 181 244 / 0.25) 9px 9.5px, transparent 10px) 0 0 / 20px 118px repeat-y;
+}
+
+/* Fiche d'identité de la réalisation, glissée de travers */
+.identite {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0 0 2.5rem -1rem;
+  padding: 2rem 2.25rem;
+  border-radius: 4px;
+  rotate: -0.7deg;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.4);
+}
+.identite dt { font-size: 0.95rem; color: var(--texte-doux); }
+.identite dd { margin: 0.2rem 0 0; font-family: var(--titre); font-size: 1.22rem; line-height: 1.35; }
+
+.bloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem 3rem;
+  padding: 2.5rem 0;
+}
+.bloc + .bloc, .preuves + .bloc { border-top: 1px dashed rgb(199 181 244 / 0.28); }
+.bloc h2 { color: var(--lilas); }
+.bloc .boutons { margin-top: 0; }
+
+/* Preuves : des tirages photo, un coup à gauche, un coup à droite */
+.preuves { padding: 2.5rem 0 4rem; }
+.preuves > h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); color: var(--lampe); }
+
+.preuve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 2.75rem;
+  align-items: center;
+  margin-top: 3.5rem;
+}
+
+.preuve:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+.preuve:nth-of-type(even) > :first-child { order: 2; }
+
+.preuve > a {
+  padding: 12px 12px 40px;
+  background: #e4daf2;
+  box-shadow: 0 18px 34px rgb(0 0 0 / 0.5);
+  rotate: -1.6deg;
+  transition: rotate 0.5s var(--doux), scale 0.5s var(--doux);
+}
+.preuve:nth-of-type(even) > a { rotate: 1.6deg; }
+.preuve > a:hover { rotate: 0deg; scale: 1.025; }
+.preuve img { width: 100%; }
+.preuve h3 { margin-bottom: 0.7rem; font-size: 1.5rem; }
+
+/* Code affiché sur un écran posé sur son pied */
+.preuve pre {
+  position: relative;
+  min-height: 210px;
+  margin: 0 0 34px;
+  padding: 1.75rem;
+  border: 11px solid #54417c;
+  border-radius: 16px;
+  background: #120d1c;
+  color: #e4daf2;
+  font: 0.95rem/1.7 "Cascadia Code", Consolas, "Courier New", monospace;
+}
+.preuve pre code { display: block; overflow-x: auto; }
+.preuve pre::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 11px);
+  left: 50%;
+  width: 150px;
+  height: 30px;
+  translate: -50% 0;
+  background: #463568;
+  clip-path: polygon(32% 0, 68% 0, 70% 70%, 100% 72%, 100% 100%, 0 100%, 0 72%, 30% 70%);
+}
+
+/* Autoévaluation : des tasses plus ou moins remplies.
+   Le niveau se règle avec data-niveau="0" à "4" */
+.niveaux {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.niveaux li { padding: 0.75rem 0.4rem; border-radius: 10px; color: var(--texte-doux); font-size: 0.92rem; line-height: 1.3; text-align: center; transition: translate 0.35s var(--doux); }
+.niveaux li:hover { translate: 0 -5px; }
+.niveaux b { display: block; font-family: var(--titre); font-weight: 400; font-size: 1.35rem; color: var(--texte); }
+.tasse { display: block; width: 54px; margin: 0 auto 0.4rem; translate: 4px 0; color: var(--lilas); }
+.tasse__cafe { fill: var(--violet); }
+
+.niveaux[data-niveau="0"] li:nth-child(1),
+.niveaux[data-niveau="1"] li:nth-child(2),
+.niveaux[data-niveau="2"] li:nth-child(3),
+.niveaux[data-niveau="3"] li:nth-child(4),
+.niveaux[data-niveau="4"] li:nth-child(5) {
+  background: var(--lampe);
+  color: #231a35;
+  font-weight: 600;
+  --texte: #231a35;
+  --lilas: #231a35;
+}
+
+/* Liens fiche précédente / suivante */
+.suite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 2.5rem; }
+.suite a { font-family: var(--titre); font-size: 1.35rem; text-decoration-color: rgb(199 181 244 / 0.45); transition: translate 0.35s var(--doux); }
+.suite a:first-child:hover { translate: -6px 0; }
+.suite a:last-child:hover { translate: 6px 0; }
+
+@media (max-width: 700px) {
+  .fiche-tete, .profil { grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
+  .fiche-tete > div, .profil > div { padding-bottom: 0; }
+  .fiche-tete .motif { width: 150px; justify-self: end; margin-top: -1rem; }
+  .profil img { max-width: 200px; margin: 0 0 1.5rem; }
+  .intercalaires { padding-left: 1.25rem; }
+  .intercalaires a:not([aria-current]) span { display: none; }
+  .bloc, .preuve, .preuve:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .preuve:nth-of-type(even) > :first-child { order: 0; }
+  .identite { margin-left: 0; padding: 1.5rem; }
+  .niveaux { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .niveaux li { display: flex; align-items: center; gap: 0.9rem; padding: 0.4rem 0.9rem; text-align: left; }
+  .tasse { width: 38px; margin: 0; }
+}

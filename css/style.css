@@ -1,0 +1,541 @@
+/* ==========================================================
+   style.css : base commune à toutes les pages
+   Idée du site : une chambre, la nuit, éclairée par une lampe.
+   1. Réglages      2. Base          3. Le mur (fond)
+   4. Le menu       5. Mobile        6. Éléments communs
+   7. Apparitions   8. Impression et accessibilité
+   Les styles propres à une page sont dans pages.css
+   ========================================================== */
+
+
+/* 1. RÉGLAGES : modifier ici pour changer tout le site ------ */
+
+:root {
+  /* Fonds, du plus sombre au plus clair */
+  --nuit: #14101d;
+  --nuit-2: #1e172b;
+  --nuit-3: #2b213d;
+  --bois: #3a2c52;
+
+  /* Accents */
+  --violet: #8d6be8;
+  --lilas: #c7b5f4;
+  --lampe: #f3c9a2;
+
+  /* Textes */
+  --texte: #f3ecf7;
+  --texte-doux: #b3a8c6;
+  --trait: rgb(199 181 244 / 0.16);
+
+  /* Feuilles de papier */
+  --papier: #e4daf2;
+  --encre: #231a35;
+
+  --titre: "Young Serif", Georgia, serif;
+  --police: "Figtree", "Segoe UI", sans-serif;
+
+  --largeur-menu: 284px;
+  --marge-page: clamp(1.25rem, 5vw, 4.5rem);
+  --doux: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 1 = lampe allumée, 0 = éteinte (changé par script.js) */
+  --lumiere: 1;
+}
+
+[data-lampe="off"] {
+  --lumiere: 0;
+  --nuit: #0f0d1a;
+  --nuit-2: #181426;
+  --nuit-3: #231d37;
+  --bois: #2b2444;
+}
+
+
+/* 2. BASE --------------------------------------------------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: var(--nuit); }
+
+body {
+  margin: 0;
+  padding-left: var(--largeur-menu);
+  overflow-x: clip;
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+main {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5.5rem) var(--marge-page) 6rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1rem; max-width: 62ch; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--lilas); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--lampe); }
+
+img { display: block; max-width: 100%; }
+
+::selection { background: var(--violet); color: #fff; }
+
+:focus-visible { outline: 3px solid var(--lampe); outline-offset: 4px; border-radius: 4px; }
+
+
+/* 3. LE MUR : papier peint + lumière (créé par script.js) ---- */
+
+.mur {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--nuit);
+  transition: background 0.8s;
+}
+
+/* Motif du papier peint : petites branches dont les feuilles sont des points de réseau */
+.mur::before {
+  content: "";
+  position: absolute;
+  inset: -90px 0;
+  opacity: 0.085;
+  background: url("../assets/images/papier-peint.svg") 0 0 / 150px 180px;
+}
+
+/* Grain */
+.mur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background: url("../assets/images/grain.svg") 0 0 / 240px 240px;
+}
+
+.mur__lampe {
+  position: absolute;
+  inset: 0;
+  opacity: var(--lumiere);
+  background:
+    radial-gradient(60vw 70vh at 88% 4%, rgb(243 190 150 / 0.2), transparent 70%),
+    radial-gradient(70vw 80vh at 20% 110%, rgb(126 88 214 / 0.24), transparent 70%);
+  transition: opacity 0.8s;
+}
+
+/* Reflet de la fenêtre sur le mur, avec l'ombre d'une plante */
+.mur__reflet {
+  position: absolute;
+  top: 12vh;
+  right: 4vw;
+  width: min(46vw, 620px);
+  aspect-ratio: 1 / 0.9;
+  opacity: calc(0.13 - 0.04 * var(--lumiere));
+  filter: blur(7px);
+  transform: skew(-16deg, 9deg) translateY(var(--defile, 0));
+  transition: opacity 0.8s;
+}
+
+.mur__reflet svg { width: 100%; height: 100%; }
+.mur__reflet .ombre { transform-origin: 50% 100%; animation: balancer 9s ease-in-out infinite alternate; }
+
+@keyframes balancer {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(4deg); }
+}
+
+
+/* 4. LE MENU : une pile de livres (créé par script.js) ------- */
+
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--largeur-menu);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0 1.5rem;
+  background:
+    url("../assets/images/grain.svg") 0 0 / 240px 240px,
+    linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 18%, transparent 80%, rgb(0 0 0 / 0.35)),
+    var(--nuit-2);
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow: 1px 0 0 var(--trait), 18px 0 50px rgb(0 0 0 / 0.35);
+  overflow: hidden auto;
+  transition: background-color 0.8s;
+  view-transition-name: menu;
+}
+
+.menu__nom {
+  padding: 0 1.6rem;
+  color: inherit;
+  font-family: var(--titre);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* Le chat dort sur la pile */
+.menu__nav { margin: auto 0 0; padding-top: 4.6rem; position: relative; }
+
+.menu__chat {
+  position: absolute;
+  top: 0.35rem;
+  left: 5.6rem;
+  width: 132px;
+}
+
+.horloge { flex: none; width: 104px; margin: 1.75rem 0 0 1.6rem; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.45)); }
+.horloge path[class] { transform-origin: 50px 50px; }
+@media (max-height: 790px) { .horloge { display: none; } }
+
+.menu ul { margin: 0; padding: 0; list-style: none; }
+
+/* Un livre */
+.menu__ligne {
+  position: relative;
+  display: flex;
+  width: var(--largeur, 80%);
+  margin-left: var(--retrait, 1rem);
+  border-radius: 3px 7px 7px 3px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04) 14%, transparent 60%, rgb(0 0 0 / 0.34)),
+    var(--couleur);
+  color: var(--texte);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+  transition: translate 0.45s var(--doux), filter 0.3s;
+}
+
+/* Filets dorés sur la tranche */
+.menu__ligne::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 11px;
+  width: 7px;
+  border: solid rgb(243 201 162 / 0.6);
+  border-width: 0 1.5px;
+  pointer-events: none;
+}
+
+/* Marque-page, visible sur le livre de la page en cours */
+.menu__ligne::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -16px;
+  width: 24px;
+  height: 12px;
+  background: var(--lampe);
+  clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%);
+  translate: -22px -50%;
+  z-index: -1;
+  opacity: 0;
+  transition: translate 0.5s 0.1s var(--doux);
+}
+
+.menu__ligne { z-index: 0; }
+.menu__ligne:hover { translate: 12px 0; filter: brightness(1.14); }
+.menu__ligne:has([aria-current]),
+.menu li:has(.menu__sous:not(.ouvert) [aria-current]) > .menu__ligne { translate: 20px 0; }
+.menu__ligne:has([aria-current])::after,
+.menu li:has(.menu__sous:not(.ouvert) [aria-current]) > .menu__ligne::after { translate: 0 -50%; opacity: 1; }
+
+.menu__lien {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 0.75rem 0 1.9rem;
+  color: inherit;
+  font-family: var(--titre);
+  font-size: 1.06rem;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.menu__lien:hover { color: inherit; }
+.menu :focus-visible { outline-offset: -4px; }
+
+/* Épaisseur, couleur et décalage de chaque livre */
+.menu__nav > ul > li:nth-child(1) > .menu__ligne { --couleur: #6a4cc0; --largeur: 66%; --retrait: 2.6rem; }
+.menu__nav > ul > li:nth-child(2) > .menu__ligne { --couleur: #45356b; --largeur: 74%; --retrait: 1.5rem; }
+.menu__nav > ul > li:nth-child(3) > .menu__ligne { --couleur: #c7b5f4; --largeur: 79%; --retrait: 1.2rem; color: var(--encre); }
+.menu__nav > ul > li:nth-child(4) > .menu__ligne { --couleur: #5b3f86; --largeur: 77%; --retrait: 1.1rem; }
+.menu__nav > ul > li:nth-child(5) > .menu__ligne { --couleur: #342850; --largeur: 76%; --retrait: 1.4rem; }
+.menu__nav > ul > li:nth-child(3) .menu__ligne::before { border-color: rgb(35 26 53 / 0.4); }
+
+.menu__fleche {
+  width: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu__fleche svg { display: block; margin: auto; transition: rotate 0.4s var(--doux); }
+.menu__fleche[aria-expanded="true"] svg { rotate: 180deg; }
+
+/* Sous-menu : quatre cahiers fins qui se glissent sous la pile */
+.menu__sous {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s var(--doux), visibility 0.5s;
+}
+
+.menu__sous.ouvert { grid-template-rows: 1fr; visibility: visible; }
+.menu__sous > ul { overflow: hidden; min-height: 0; }
+.menu__sous .menu__lien { min-height: 40px; font-family: var(--police); font-weight: 600; font-size: 0.98rem; }
+.menu__sous .menu__ligne { --largeur: 70%; box-shadow: none; }
+.menu__sous li:nth-child(1) { --couleur: #57448a; --retrait: 2.4rem; }
+.menu__sous li:nth-child(2) { --couleur: #4a3877; --retrait: 2rem; }
+.menu__sous li:nth-child(3) { --couleur: #574080; --retrait: 2.7rem; }
+.menu__sous li:nth-child(4) { --couleur: #3f2f63; --retrait: 2.2rem; }
+
+/* L'étagère sous la pile */
+.menu__planche {
+  height: 14px;
+  background: linear-gradient(rgb(255 255 255 / 0.16), transparent 22%, rgb(0 0 0 / 0.3)), var(--bois);
+  box-shadow: 0 12px 18px rgb(0 0 0 / 0.38);
+}
+
+.menu__pied { padding: 1.5rem 1.6rem 0; color: var(--texte-doux); font-size: 0.875rem; line-height: 1.5; }
+.menu__pied p { margin: 1rem 0 0; }
+
+/* Interrupteur de la lampe */
+.interrupteur {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font: 600 0.98rem var(--police);
+  cursor: pointer;
+}
+
+.interrupteur i {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--nuit);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.6), 0 0 0 1px var(--trait);
+}
+
+.interrupteur i::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lampe) calc(var(--lumiere) * 100%), #6f6387);
+  translate: calc(var(--lumiere) * 20px) 0;
+  transition: translate 0.35s var(--doux), background 0.35s;
+}
+
+/* Le chat (menu et accueil) */
+.chat .corps { transform-origin: 50% 100%; animation: respirer 4s ease-in-out infinite; }
+.chat .queue { transform-box: fill-box; transform-origin: 90% 90%; animation: queue 6s ease-in-out infinite; }
+.chat .yeux-ouverts { opacity: 0; }
+.chat:hover .yeux-ouverts { opacity: 1; }
+.chat:hover .yeux-fermes { opacity: 0; }
+
+@keyframes respirer { 50% { transform: scaleY(1.035); } }
+@keyframes queue { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
+
+.barre,
+.voile { display: none; }
+
+
+/* 5. TABLETTE ET TÉLÉPHONE : le menu devient un tiroir -------- */
+
+@media (max-width: 960px) {
+  body { padding-left: 0; }
+
+  .barre {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem var(--marge-page);
+    background: var(--nuit-2);
+    box-shadow: 0 1px 0 var(--trait), 0 8px 24px rgb(0 0 0 / 0.3);
+    font-family: var(--titre);
+    font-size: 1.2rem;
+  }
+
+  .barre button {
+    min-height: 44px;
+    padding: 0 1.2rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--lilas);
+    color: var(--encre);
+    font: 700 1rem var(--police);
+    cursor: pointer;
+  }
+
+  .menu {
+    width: min(var(--largeur-menu), 86vw);
+    translate: -105% 0;
+    visibility: hidden;
+    transition: translate 0.45s var(--doux), visibility 0.45s;
+  }
+
+  .menu-ouvert .menu { translate: none; visibility: visible; }
+  .menu-ouvert { overflow: hidden; }
+
+  .voile {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: rgb(10 7 17 / 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .menu-ouvert .voile { opacity: 1; pointer-events: auto; }
+}
+
+
+/* 6. ÉLÉMENTS COMMUNS ---------------------------------------- */
+
+.entete { margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.entete p { margin-top: 1.5rem; max-width: 46ch; font-size: 1.22rem; color: var(--texte-doux); }
+
+/* Texte provisoire : remplacer <mark>...</mark> par le vrai texte */
+mark {
+  padding: 0.08em 0.2em;
+  background: rgb(199 181 244 / 0.13);
+  color: inherit;
+  border-bottom: 1.5px dashed var(--lilas);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Feuille de papier : inverse les couleurs de tout ce qu'elle contient */
+.papier {
+  --texte: var(--encre);
+  --texte-doux: #57496f;
+  --lilas: #5a3bb0;
+  --trait: rgb(35 26 53 / 0.16);
+  background: url("../assets/images/grain.svg") 0 0 / 240px 240px, var(--papier);
+  background-blend-mode: soft-light;
+  color: var(--texte);
+}
+
+.papier a:not(.bouton):hover { color: var(--encre); }
+.papier mark { background: rgb(90 59 176 / 0.1); }
+
+/* Boutons : des touches de clavier qui s'enfoncent */
+.boutons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.5rem; }
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background: #c7b5f4;
+  color: var(--encre);
+  box-shadow: 0 5px 0 #7a5fc9, 0 10px 18px rgb(0 0 0 / 0.3);
+  font-weight: 700;
+  text-decoration: none;
+  transition: translate 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.bouton:hover { background: #d9ccfa; color: var(--encre); translate: 0 2px; box-shadow: 0 3px 0 #7a5fc9, 0 6px 12px rgb(0 0 0 / 0.3); }
+.bouton:active { translate: 0 5px; box-shadow: 0 0 0 #7a5fc9; }
+
+.bouton--clair { background: #4a3a6b; color: #f3ecf7; box-shadow: 0 5px 0 #2c2143, 0 10px 18px rgb(0 0 0 / 0.3); }
+.bouton--clair:hover { background: #594780; color: #f3ecf7; box-shadow: 0 3px 0 #2c2143, 0 6px 12px rgb(0 0 0 / 0.3); }
+
+/* Document ou lien pas encore disponible */
+.bouton--attente,
+.bouton--attente:hover {
+  background: none;
+  color: var(--texte-doux);
+  border: 2px dashed currentColor;
+  box-shadow: none;
+  translate: none;
+}
+
+/* Morceau de ruban adhésif */
+.scotch { position: relative; }
+.scotch::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -14px;
+  left: 50%;
+  width: 104px;
+  height: 28px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: rgb(199 181 244 / 0.55);
+  clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+}
+
+
+/* 7. APPARITIONS ---------------------------------------------- */
+
+/* Glissement doux d'une page à l'autre (navigateurs récents) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sortir 0.2s ease-in both; }
+::view-transition-new(root) { animation: entrer 0.45s var(--doux) both; }
+@keyframes sortir { to { opacity: 0; } }
+@keyframes entrer { from { opacity: 0; translate: 0 18px; } }
+
+/* Au défilement : classes posées par script.js */
+.apparait { opacity: 0; transform: translateY(34px); }
+.apparait.visible { opacity: 1; transform: none; transition: opacity 0.7s, transform 0.9s var(--doux); }
+
+
+/* 8. IMPRESSION ET ACCESSIBILITÉ ------------------------------ */
+
+/* Ctrl+P sur une fiche donne un PDF propre sur fond blanc */
+@media print {
+  :root, [data-lampe] { --texte: #17121f; --texte-doux: #4f465e; --lilas: #5a3bb0; --nuit: #fff; --nuit-2: #fff; --nuit-3: #f5f2fa; --trait: #cfc6dd; }
+  .menu, .barre, .voile, .mur, .suite, .boutons, .intercalaires { display: none !important; }
+  body { padding: 0; font-size: 11pt; }
+  main { padding: 0; }
+  h1 { font-size: 34pt; }
+  .apparait { opacity: 1; transform: none; }
+  .preuve, .bloc { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .apparait { opacity: 1; transform: none; }
+}

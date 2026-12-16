@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="180" viewBox="0 0 150 180">
+  <defs>
+    <path id="f" d="M0 0C-9 -9 -8 -22 0 -31C8 -22 9 -9 0 0Z"/>
+    <g id="b" fill="#c7b5f4">
+      <path d="M-5 46C4 22 3 0 0 -22" fill="none" stroke="#c7b5f4" stroke-width="2" stroke-linecap="round"/>
+      <use href="#f" transform="translate(0 -20)"/>
+      <use href="#f" transform="translate(2 -2) rotate(-52) scale(.9)"/>
+      <use href="#f" transform="translate(2 6) rotate(52) scale(.9)"/>
+      <use href="#f" transform="translate(1 20) rotate(-60) scale(.75)"/>
+      <use href="#f" transform="translate(0 28) rotate(58) scale(.75)"/>
+    </g>
+  </defs>
+  <use href="#b" transform="translate(38 46) rotate(14)"/>
+  <use href="#b" transform="translate(113 136) rotate(-14)"/>
+  <g fill="#c7b5f4"><circle cx="113" cy="46" r="2.500"/><circle cx="38" cy="136" r="2.500"/></g>
+</svg>

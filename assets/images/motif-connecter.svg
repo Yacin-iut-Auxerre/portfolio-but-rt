@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
+  <style>
+    .o { animation: o 3s ease-out infinite; }
+    .o2 { animation-delay: 0.35s; } .o3 { animation-delay: 0.7s; }
+    @keyframes o { 0%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .o { animation: none; } }
+  </style>
+  <circle cx="202" cy="50" r="22" fill="#e4daf2"/><circle cx="212" cy="44" r="19" fill="#2b213d"/>
+  <path d="M0 250C50 206 90 214 130 226S220 206 260 232V260H0Z" fill="#54417c"/>
+  <path d="M130 84L92 232M130 84L168 232M118 130H142M110 164L152 164M102 198H159M118 130L152 164L102 198M142 130L110 164L159 198" fill="none" stroke="#c7b5f4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="76" r="11" fill="#f3c9a2"/>
+  <g fill="none" stroke="#8d6be8" stroke-width="8" stroke-linecap="round">
+    <path class="o" d="M106 56q-12 20 0 40M154 56q12 20 0 40"/>
+    <path class="o o2" d="M86 42q-22 34 0 68M174 42q22 34 0 68"/>
+    <path class="o o3" d="M65 28q-32 48 0 96M195 28q32 48 0 96"/>
+  </g>
+</svg>
