@@ -74,19 +74,11 @@ Sortie : la liste des relevés</code></pre>
 
       
       <div class="preuve">
-        <pre><code>&gt;&gt;&gt; r = extraire_donnees(
-...     "data/quotidien")
-&gt;&gt;&gt; len(r)
-14340
-&gt;&gt;&gt; r[0]
-{'DEPARTEMENT': '89',
- 'NUM_POSTE': '89003001',
- 'NOM_COMMUNE': 'AILLANT',
- 'AAAAMMJJ': '20250101',
- 'TX': '8.9'}</code></pre>
+        <a href="../assets/images/fiche4-execution.png" target="_blank"><img src="../assets/images/fiche4-execution.png" alt="Terminal : exécution du programme sur les données de la Yonne"></a>
         <div>
           <h3>L'exécution</h3>
-          <p>Test sur le fichier quotidien de la Yonne (2025-2026) : la fonction lit 14 340 relevés. Le premier est celui d'Aillant le 1<sup>er</sup> janvier 2025, avec une maximale de 8,9 °C, et le département « 89 » est bien déduit du numéro de station. Le séparateur et les noms de colonnes sont donc correctement pris en compte.</p>
+          <p><strong>Ce qu'on devrait avoir :</strong> le fichier quotidien de la Yonne contient une ligne par station et par jour, du 1<sup>er</sup> janvier 2025 au 18 décembre 2026, soit 717 jours. Avec 20 stations, on attend 20 × 717 = 14 340 relevés, chacun avec ses cinq informations et le département « 89 ».</p>
+          <p><strong>Ce qu'on obtient :</strong> exactement 14 340 relevés pour 20 stations. Le premier, à Aillant le 1<sup>er</sup> janvier 2025, et le dernier, à Tonnerre le 18 décembre 2026, ont bien les bonnes colonnes et le bon département. Le programme lit donc le fichier en entier, sans perdre de ligne.</p>
         </div>
       </div>
     </section>
