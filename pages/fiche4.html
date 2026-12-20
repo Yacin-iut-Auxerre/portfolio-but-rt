@@ -79,6 +79,15 @@ resultat = df.head(top)</code></pre>
       </div>
 
       <div class="preuve">
+        <a href="../assets/images/fiche4-lecture-csv.png" target="_blank"><img src="../assets/images/fiche4-lecture-csv.png" alt="Code Python : fonctions lire_csv et extraire_donnees"></a>
+        <div>
+          <h3>La lecture des fichiers</h3>
+          <p>La fonction <code>lire_csv</code> ouvre un fichier de Météo-France avec le module <code>csv</code>. Comme les colonnes sont séparées par des points-virgules, j'ai précisé <code>delimiter=';'</code>. <code>DictReader</code> transforme chaque ligne en dictionnaire, ce qui permet d'appeler une colonne par son nom (<code>'TX'</code>) plutôt que par sa position.</p>
+          <p>La fonction <code>extraire_donnees</code> parcourt tous les fichiers <code>.csv</code> d'un dossier grâce à <code>glob</code> : on peut ajouter un département sans modifier le code. Pour chaque ligne, je garde seulement les colonnes utiles : la station, la commune, la date et <code>TX</code>, la température maximale. Le département est déduit des deux premiers chiffres du numéro de station (<code>NUM_POSTE[:2]</code>), ce qui permet ensuite de filtrer par zone.</p>
+        </div>
+      </div>
+
+      <div class="preuve">
         <pre><code>$ python extremes.py \
   --zone departement --valeur 89 \
   --duree ponctuelle --top 5 \
