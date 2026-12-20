@@ -42,7 +42,7 @@ L'accueil est une pièce dessinée : chaque objet du bureau est un lien vers une
 | --- | --- | --- |
 | **1. Présentation** | Profil, formation, motivations et projet professionnel | |
 | **2. Administrer** | Réseau local avec VLAN, trunk et VTP sur matériel Cisco (SAÉ 1.02, AC11.03) | Autonome |
-| **3. Connecter** | *À venir* | |
+| **3. Connecter** | Mesure et analyse de signaux sur un câble téléphonique (SAÉ 1.03, AC12.01) | En cours d'acquisition |
 | **4. Programmer** | Lecture des données de Météo-France en Python (SAÉ 105, AC13.02) | Maîtrise |
 
 Chaque fiche suit le même plan : le besoin, ce que j'ai fait, les preuves (algorithme, code, exécution), mon niveau, la difficulté rencontrée et l'objectif suivant.
