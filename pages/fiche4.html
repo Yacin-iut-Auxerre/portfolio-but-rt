@@ -47,46 +47,32 @@
       <h2>Preuves</h2>
 
       <div class="preuve">
-        <pre><code>Entrées : zone, durée, sens
+        <pre><code>Entrée : un dossier de fichiers CSV
 
-1. Départements de la zone
-2. Lecture des fichiers CSV
-3. Colonne selon la durée
-4. Retrait des valeurs douteuses
-5. Tri des températures
+Pour chaque fichier .csv :
+  Lire les lignes (séparateur ;)
+  Pour chaque ligne :
+    département = NUM_POSTE[:2]
+    garder station, commune,
+           date et TX
 
-Sortie : les N plus extrêmes</code></pre>
+Sortie : la liste des relevés</code></pre>
         <div>
           <h3>L'algorithme</h3>
-          <p>L'utilisateur choisit la zone et la durée. Le programme rassemble les mesures de toutes les stations de la zone, garde seulement les valeurs fiables et affiche les plus extrêmes, toutes stations confondues.</p>
-        </div>
-      </div>
-
-      <div class="preuve">
-        <pre><code># Valeurs douteuses (code 2)
-q = df["Q" + col]
-df["VALEUR"] = df[col].where(q != 2)
-df = df.dropna(subset=["VALEUR"])
-
-# Tri : plus chaud ou plus froid
-df = df.sort_values("VALEUR",
-       ascending=(sens == "min"))
-resultat = df.head(top)</code></pre>
-        <div>
-          <h3>Le code</h3>
-          <p>Chaque mesure de Météo-France a un code qualité. Les valeurs marquées douteuses (code 2) sont retirées pour ne pas afficher un faux record. Le tri change de sens selon qu'on cherche le plus chaud ou le plus froid, ce qui évite d'écrire deux fonctions.</p>
+          <p>Le programme reçoit un dossier qui contient les fichiers de Météo-France. Il les lit un par un, ligne par ligne, et garde pour chaque relevé la station, la commune, la date et la température maximale. Il en déduit aussi le département. Le résultat est une seule liste, prête pour la recherche des températures extrêmes.</p>
         </div>
       </div>
 
       <div class="preuve">
         <a href="../assets/images/fiche4-lecture-csv.png" target="_blank"><img src="../assets/images/fiche4-lecture-csv.png" alt="Code Python : fonctions lire_csv et extraire_donnees"></a>
         <div>
-          <h3>La lecture des fichiers</h3>
-          <p>La fonction <code>lire_csv</code> ouvre un fichier de Météo-France avec le module <code>csv</code>. Comme les colonnes sont séparées par des points-virgules, j'ai précisé <code>delimiter=';'</code>. <code>DictReader</code> transforme chaque ligne en dictionnaire, ce qui permet d'appeler une colonne par son nom (<code>'TX'</code>) plutôt que par sa position.</p>
-          <p>La fonction <code>extraire_donnees</code> parcourt tous les fichiers <code>.csv</code> d'un dossier grâce à <code>glob</code> : on peut ajouter un département sans modifier le code. Pour chaque ligne, je garde seulement les colonnes utiles : la station, la commune, la date et <code>TX</code>, la température maximale. Le département est déduit des deux premiers chiffres du numéro de station (<code>NUM_POSTE[:2]</code>), ce qui permet ensuite de filtrer par zone.</p>
+          <h3>Le code</h3>
+          <p>La fonction <code>lire_csv</code> ouvre un fichier avec le module <code>csv</code>. Les colonnes étant séparées par des points-virgules, j'ai précisé <code>delimiter=';'</code>. <code>DictReader</code> transforme chaque ligne en dictionnaire : j'appelle une colonne par son nom (<code>'TX'</code>) plutôt que par sa position.</p>
+          <p>La fonction <code>extraire_donnees</code> parcourt tous les <code>.csv</code> du dossier avec <code>glob</code> : on peut ajouter un département sans modifier le code. Elle ne garde que les colonnes utiles et déduit le département des deux premiers chiffres de <code>NUM_POSTE</code>, ce qui permet ensuite de filtrer par zone.</p>
         </div>
       </div>
 
+      
       <div class="preuve">
         <pre><code>$ python extremes.py \
   --zone departement --valeur 89 \
