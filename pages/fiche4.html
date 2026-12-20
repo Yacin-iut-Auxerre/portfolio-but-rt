@@ -15,7 +15,7 @@
     <header class="entete fiche-tete">
       <div>
       <h1>Programmer</h1>
-      <p><mark>Titre de la réalisation, par exemple un script ou un site web</mark></p>
+      <p>Recherche des températures extrêmes en France avec Python</p>
       </div>
       <img class="motif" src="../assets/images/motif-programmer.svg" alt="">
     </header>
@@ -24,20 +24,20 @@
 
     <!-- Codes et intitulés à vérifier dans le programme national -->
     <dl class="identite papier">
-      <div><dt>SAÉ</dt><dd>Code et titre à compléter</dd></div>
-      <div><dt>Semestre</dt><dd>À compléter</dd></div>
+      <div><dt>SAÉ</dt><dd>SAÉ 105 : Traiter des données</dd></div>
+      <div><dt>Semestre</dt><dd>Semestre 1</dd></div>
       <div><dt>Apprentissage critique</dt><dd>AC13.xx, intitulé à compléter</dd></div>
       <div><dt>Mon rôle</dt><dd>Seul ou en groupe, à préciser</dd></div>
     </dl>
 
     <section class="bloc">
       <h2>Le besoin</h2>
-      <p><mark>Deux phrases : le problème à résoudre et le résultat attendu.</mark></p>
+      <p>Météo-France publie en open data des millions de relevés de température, station par station. Il faut un programme qui trouve les températures les plus chaudes ou les plus froides, en choisissant la zone (station, département ou région) et la durée (mesure ponctuelle, heure ou jour).</p>
     </section>
 
     <section class="bloc">
       <h2>Ce que j'ai fait</h2>
-      <p><mark>Les étapes principales, en précisant ce que j'ai codé seul.</mark></p>
+      <p>Téléchargement automatique des fichiers de data.gouv.fr avec <code>telecharger.py</code>, correspondance entre départements et régions dans <code>regions.py</code>, puis lecture et tri des données avec la bibliothèque pandas dans <code>extremes.py</code>. Le programme se lance en ligne de commande avec des options.</p>
     </section>
 
     <!-- Pour chaque image : la déposer dans assets/images, puis changer
@@ -47,27 +47,51 @@
       <h2>Preuves</h2>
 
       <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Algorithme à ajouter"></a>
+        <pre><code>Entrées : zone, durée, sens
+
+1. Départements de la zone
+2. Lecture des fichiers CSV
+3. Colonne selon la durée
+4. Retrait des valeurs douteuses
+5. Tri des températures
+
+Sortie : les N plus extrêmes</code></pre>
         <div>
           <h3>L'algorithme</h3>
-          <p><mark>Le fonctionnement général : entrées, traitement, sorties.</mark></p>
+          <p>L'utilisateur choisit la zone et la durée. Le programme rassemble les mesures de toutes les stations de la zone, garde seulement les valeurs fiables et affiche les plus extrêmes, toutes stations confondues.</p>
         </div>
       </div>
 
       <div class="preuve">
-        <pre><code># Coller ici l'extrait utile
-# du programme</code></pre>
+        <pre><code># Valeurs douteuses (code 2)
+q = df["Q" + col]
+df["VALEUR"] = df[col].where(q != 2)
+df = df.dropna(subset=["VALEUR"])
+
+# Tri : plus chaud ou plus froid
+df = df.sort_values("VALEUR",
+       ascending=(sens == "min"))
+resultat = df.head(top)</code></pre>
         <div>
           <h3>Le code</h3>
-          <p><mark>Ce que fait cet extrait et pourquoi je l'ai écrit ainsi.</mark></p>
+          <p>Chaque mesure de Météo-France a un code qualité. Les valeurs marquées douteuses (code 2) sont retirées pour ne pas afficher un faux record. Le tri change de sens selon qu'on cherche le plus chaud ou le plus froid, ce qui évite d'écrire deux fonctions.</p>
         </div>
       </div>
 
       <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Capture de l'exécution à ajouter"></a>
+        <pre><code>$ python extremes.py \
+  --zone departement --valeur 89 \
+  --duree ponctuelle --top 5 \
+  --une-par-station
+
+CHABLIS_SAPC   27/06/26  41.6
+NOYERS_SAPC    27/06/26  41.2
+ST ANDRE       27/06/26  40.9
+ST DENIS LES S 24/06/26  40.9
+TONNERRE       27/06/26  40.7</code></pre>
         <div>
           <h3>L'exécution</h3>
-          <p><mark>Le cas testé, le résultat obtenu et ce qu'il prouve.</mark></p>
+          <p>Test sur la Yonne (89), une station par ligne : le record est de 41,6 °C à Chablis le 27 juin 2026. Quatre des cinq records tombent le même jour, ce qui correspond bien à un épisode de canicule. Le programme lit donc correctement les fichiers et compare les stations entre elles.</p>
         </div>
       </div>
     </section>
