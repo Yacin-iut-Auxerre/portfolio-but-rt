@@ -29,7 +29,6 @@ L'accueil est une pièce dessinée : chaque objet du bureau est un lien vers une
 | **Accueil** | Ma présentation, ce que je recherche et mes coordonnées |
 | **CV** | Mon parcours en deux versions : design et ATS |
 | **Lettre de motivation** | Ma candidature à l'alternance *Administrateur Systèmes, Réseaux & Cybersécurité* |
-| **Recherche de stage** | L'offre visée, le mail d'accompagnement et ma stratégie |
 | **Portfolio** | Mon profil et une réalisation concrète par compétence du BUT |
 
 ## Le travail présenté

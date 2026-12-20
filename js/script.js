@@ -13,7 +13,8 @@ const RUBRIQUES = [
   { titre: "Accueil", page: "index.html" },
   { titre: "CV", page: "pages/cv.html" },
   { titre: "Lettre de motivation", page: "pages/lettre.html" },
-  { titre: "Recherche de stage", page: "pages/recherche.html" },
+  // Page pas encore disponible : retirer les // pour la remettre dans le menu
+  // { titre: "Recherche de stage", page: "pages/recherche.html" },
   {
     titre: "Portfolio",
     page: "pages/portfolio.html",

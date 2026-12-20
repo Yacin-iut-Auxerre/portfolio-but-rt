@@ -101,16 +101,18 @@
           <g class="etiquette"><rect x="862" y="260" width="64" height="33" rx="5"/><text x="894" y="283">CV</text></g>
         </a>
 
-        <!-- Recherche de stage : une carte épinglée -->
-        <a href="pages/recherche.html">
-          <g class="objet">
+        <!-- Recherche de stage : une carte épinglée. Page pas encore disponible :
+             pour la remettre, remplacer ce <g> par <a href="pages/recherche.html">,
+             ajouter class="objet" au <g> suivant et remettre le texte de l'étiquette -->
+        <g class="indisponible" aria-hidden="true">
+          <g>
             <rect x="986" y="102" width="188" height="136" rx="4" fill="#5d4a82"/><rect x="995" y="111" width="170" height="118" fill="#d5c8ea"/>
             <path d="M995 150c40-18 60 22 98 8s40-30 72-22v-25H995Z" fill="#bfadde"/><path d="M1040 111c-8 40 30 60 20 118M995 196c50-14 110 10 170-16" fill="none" stroke="#f3ecf7" stroke-width="6"/>
             <path d="M1018 206C1040 170 1066 190 1086 164S1120 138 1142 140" fill="none" stroke="#5a3bb0" stroke-width="3" stroke-dasharray="7 6"/>
             <circle cx="1018" cy="206" r="7" fill="#5a3bb0"/><path d="M1142 144c-16-18-13-32 0-32s16 14 0 32Z" fill="#231a35"/><circle cx="1142" cy="123" r="4.500" fill="#f3c9a2"/>
           </g>
-          <g class="etiquette"><rect x="984" y="260" width="192" height="33" rx="5"/><text x="1080" y="283">Recherche de stage</text></g>
-        </a>
+          <g class="etiquette"><rect x="984" y="260" width="192" height="33" rx="5"/><text x="1080" y="283">Bientôt disponible</text></g>
+        </g>
 
         <!-- Le plateau du bureau, aussi large que l'écran -->
         <rect x="-500" y="538" width="2400" height="28" fill="#54417c"/><rect x="-500" y="538" width="2400" height="4" fill="#8a72bb"/><rect x="-500" y="560" width="2400" height="6" fill="#2b213d"/>
@@ -173,7 +175,6 @@
     <ul class="schema__liste">
       <li><a href="pages/cv.html">CV</a></li>
       <li><a href="pages/lettre.html">Lettre de motivation</a></li>
-      <li><a href="pages/recherche.html">Recherche de stage</a></li>
       <li><a href="pages/portfolio.html">Portfolio : les quatre fiches</a></li>
     </ul>
 
