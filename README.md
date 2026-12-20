@@ -51,28 +51,6 @@ Chaque fiche suit le même plan : le besoin, ce que j'ai fait, les preuves (algo
   <img src="assets/readme/fiche.png" alt="Fiche Programmer : l'algorithme affiché sur un écran dessiné" width="820">
 </p>
 
-## Côté technique
-
-- **HTML, CSS et JavaScript natifs**, sans framework ni installation.
-- Le décor de l'accueil est entièrement dessiné en **SVG**, avec des animations (guirlande, chat, vapeur de la tasse, terminal).
-- Le **menu commun** est généré par `js/script.js` : changer un nom ou une rubrique met tout le site à jour.
-- Une **lampe** permet d'allumer ou d'éteindre l'ambiance du site.
-- Le site s'adapte au **téléphone** et respecte le réglage « réduire les animations ».
-
-## Organisation
-
-| Chemin | Contenu |
-| --- | --- |
-| `index.html` | Accueil |
-| `pages/` | CV, lettre, recherche de stage, portfolio et les quatre fiches |
-| `css/style.css` | Couleurs, fond, menu et éléments communs |
-| `css/pages.css` | Styles propres à chaque page |
-| `js/script.js` | Menu, lampe et animations |
-| `assets/documents/` | CV et lettre en PDF |
-| `assets/images/` | Illustrations et captures |
-
-Pour voir le site sans connexion, il suffit d'ouvrir `index.html` dans un navigateur.
-
 ---
 
 <p align="center"><sub>Yacin Bourzam · BUT Réseaux &amp; Télécommunications · IUT d'Auxerre</sub></p>
