@@ -6,7 +6,7 @@
 
 /* RÉGLAGES ------------------------------------------------- */
 
-const NOM = "Prénom Nom";
+const NOM = "Yacin Bourzam";
 const PIED = "BUT Réseaux & Télécommunications<br>Université Bourgogne Europe";
 
 const RUBRIQUES = [
