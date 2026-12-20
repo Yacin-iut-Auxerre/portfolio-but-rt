@@ -244,17 +244,28 @@ if (tableau) {
   tableau.insertAdjacentHTML("afterbegin", '<svg class="fil" aria-hidden="true"><path pathLength="1"/></svg>');
   const trait = un(".fil path");
 
-  // Le fil longe le haut d'une note (sans passer sur son texte) puis descend vers la suivante
+  // Le fil longe le haut d'une note, descend le long de son bord (sans passer
+  // sur son texte) puis rejoint l'épingle de la note suivante
   const tendreLeFil = () => {
     const cadre = tableau.getBoundingClientRect();
     const points = tous(".epingle").map((e) => {
       const r = e.getBoundingClientRect();
-      return [r.left - cadre.left + r.width / 2, r.top - cadre.top + r.height / 2];
+      const n = e.parentElement.getBoundingClientRect();
+      return {
+        x: r.left - cadre.left + r.width / 2,
+        y: r.top - cadre.top + r.height / 2,
+        gauche: n.left - cadre.left,
+        droite: n.right - cadre.left,
+        bas: n.bottom - cadre.top,
+      };
     });
-    trait.setAttribute("d", points.reduce((d, [x, y], i) => {
+    trait.setAttribute("d", points.reduce((d, { x, y }, i) => {
       if (i === 0) return `M${x} ${y}`;
-      const [px, py] = points[i - 1];
-      return `${d}C${x} ${py - 24} ${x} ${py + 40} ${x} ${y}`;
+      const p = points[i - 1];
+      const bord = Math.min(cadre.width - 6, Math.max(6, x < p.x ? p.gauche - 18 : p.droite + 18));
+      const bas = Math.min(p.bas + 10, y - 50);
+      return `${d}C${p.x} ${p.y - 34} ${bord} ${p.y - 34} ${bord} ${p.y + 24}`
+        + `L${bord} ${bas}C${bord} ${y - 10} ${x} ${y - 46} ${x} ${y}`;
     }, ""));
   };
 
