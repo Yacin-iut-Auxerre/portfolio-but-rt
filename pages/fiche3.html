@@ -27,45 +27,46 @@
       <div><dt>SAÉ</dt><dd>SAÉ 1.03 : Découvrir un dispositif de transmission</dd></div>
       <div><dt>Semestre</dt><dd>Semestre 1</dd></div>
       <div><dt>Apprentissage critique</dt><dd>AC12.01 : Mesurer, analyser et commenter les signaux</dd></div>
-      <div><dt>Mon rôle</dt><dd>Seul ou en groupe, à préciser</dd></div>
+      <div><dt>Mon rôle</dt><dd>En groupe</dd></div>
     </dl>
 
     <section class="bloc">
       <h2>Le besoin</h2>
-      <p><mark>Deux phrases : la situation de départ et l'objectif.</mark></p>
+      <p>Un câble téléphonique transporte des signaux électriques que l'on ne voit pas à l'œil nu. L'objectif est de les observer à l'oscilloscope pour connaître leurs caractéristiques : forme, fréquence et tension.</p>
     </section>
 
     <section class="bloc">
       <h2>Ce que j'ai fait</h2>
-      <p><mark>Les étapes principales, en précisant ce que j'ai réalisé seul.</mark></p>
+      <p>Branchement des deux voies de l'oscilloscope sur le câble, réglage de la base de temps et du calibre pour obtenir un affichage lisible, relevé des mesures (période, fréquence, tension crête à crête), puis vérification de la cohérence des valeurs obtenues.</p>
     </section>
 
     <!-- Pour chaque image : la déposer dans assets/images, puis changer
          href, src et alt. Un clic sur l'image l'ouvre en grand. -->
     <section class="preuves">
       <h2>Preuves</h2>
-
       <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Schéma du montage à ajouter"></a>
-        <div>
-          <h3>Le montage</h3>
-          <p><mark>Ce que montre le schéma : support, équipements, appareils de mesure.</mark></p>
-        </div>
-      </div>
-
-      <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Relevé de mesure à ajouter"></a>
+        <a href="../assets/images/fiche3-mesure.jpg" target="_blank"><img src="../assets/images/fiche3-mesure.jpg" alt="Oscilloscope Scopy : deux signaux relevés sur le câble téléphonique"></a>
         <div>
           <h3>La mesure</h3>
-          <p><mark>Les réglages utilisés et les valeurs relevées.</mark></p>
+          <p>Les deux signaux du câble sont affichés en même temps dans le logiciel Scopy : la voie 1 en orange, la voie 2 en violet. Avec une base de temps de 20 µs par division et un calibre de 1 V par division, on voit nettement leur forme en créneaux, c'est-à-dire des signaux numériques.</p>
+          <p>Les mesures automatiques donnent, pour la voie 1, une période de 11,47 µs, une fréquence de 87,18 kHz et une tension crête à crête de 3,74 V. La voie 2 atteint 3,52 V crête à crête.</p>
         </div>
       </div>
-
       <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Résultat de l'analyse à ajouter"></a>
+        <pre><code>Voie 1 (orange)
+  Période        11,47 µs
+  Fréquence      87,18 kHz
+  Crête à crête  3,74 V
+
+Voie 2 (violet)
+  Crête à crête  3,52 V
+
+Vérification : f = 1 / T
+  1 / 11,47 µs = 87,2 kHz</code></pre>
         <div>
           <h3>L'analyse</h3>
-          <p><mark>Comparaison avec la valeur attendue et conclusion.</mark></p>
+          <p>La fréquence affichée correspond bien à l'inverse de la période mesurée : 1 / 11,47 µs donne 87,2 kHz, la mesure est donc cohérente. Les deux voies ont une amplitude proche, autour de 3,5 à 3,7 V, mais pas le même rythme : la voie 1 change d'état beaucoup plus souvent que la voie 2.</p>
+          <p>Cette analyse nous a permis de connaître les caractéristiques des signaux qui circulent sur le câble : leur forme, leur fréquence et leur niveau de tension.</p>
         </div>
       </div>
     </section>
