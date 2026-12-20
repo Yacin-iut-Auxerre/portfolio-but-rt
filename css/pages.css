@@ -613,3 +613,4 @@
   .niveaux li { display: flex; align-items: center; gap: 0.9rem; padding: 0.4rem 0.9rem; text-align: left; }
   .tasse { width: 38px; margin: 0; }
 }
+.en-preparation { margin-top: 1rem; }
