@@ -46,27 +46,30 @@
       <h2>Preuves</h2>
 
       <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Schéma du réseau à ajouter"></a>
+        <pre><code>! Création des VLAN
+vlan 10
+ name ADMIN
+vlan 20
+ name ETUDIANTS
+!
+! Ports d'accès des postes
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+!
+! Lien entre les deux switchs
+interface gi0/1
+ switchport mode trunk
+!
+! Diffusion des VLAN
+vtp mode server
+vtp domain IUT</code></pre>
         <div>
-          <h3>Le schéma</h3>
-          <p><mark>Ce que montre le schéma : équipements, adresses, VLAN.</mark></p>
-        </div>
-      </div>
-
-      <div class="preuve">
-        <pre><code># Coller ici l'extrait utile
-# de la configuration</code></pre>
-        <div>
-          <h3>La configuration</h3>
-          <p><mark>À quoi servent ces commandes et pourquoi ce choix.</mark></p>
-        </div>
-      </div>
-
-      <div class="preuve">
-        <a href="../assets/images/vide.svg" target="_blank"><img src="../assets/images/vide.svg" alt="Capture du test à ajouter"></a>
-        <div>
-          <h3>Le test</h3>
-          <p><mark>Ce que j'ai testé, le résultat obtenu et ce qu'il prouve.</mark></p>
+          <h3>La configuration de base</h3>
+          <p>Les commandes <code>vlan</code> créent deux réseaux séparés sur le même switch. Chaque port de poste est placé en mode accès dans un VLAN : un poste de l'administration ne voit pas ceux des étudiants. Le lien entre les switchs passe en mode trunk pour transporter les deux VLAN sur un seul câble.</p><p>Enfin, VTP diffuse automatiquement la liste des VLAN aux autres switchs du domaine : on les crée une seule fois, ce qui évite les oublis et les erreurs de saisie.</p>
         </div>
       </div>
     </section>
