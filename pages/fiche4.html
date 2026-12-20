@@ -37,7 +37,7 @@
 
     <section class="bloc">
       <h2>Ce que j'ai fait</h2>
-      <p>Téléchargement automatique des fichiers de data.gouv.fr avec <code>telecharger.py</code>, correspondance entre départements et régions dans <code>regions.py</code>, puis lecture et tri des données avec la bibliothèque pandas dans <code>extremes.py</code>. Le programme se lance en ligne de commande avec des options.</p>
+      <p>Récupération des fichiers quotidiens de Météo-France sur data.gouv.fr, puis écriture de deux fonctions Python avec le module <code>csv</code> : <code>lire_csv</code> lit un fichier, <code>extraire_donnees</code> rassemble tous les fichiers d'un dossier en ne gardant que les colonnes utiles. Test des fonctions sur les données réelles de la Yonne.</p>
     </section>
 
     <!-- Pour chaque image : la déposer dans assets/images, puis changer
@@ -74,19 +74,19 @@ Sortie : la liste des relevés</code></pre>
 
       
       <div class="preuve">
-        <pre><code>$ python extremes.py \
-  --zone departement --valeur 89 \
-  --duree ponctuelle --top 5 \
-  --une-par-station
-
-CHABLIS_SAPC   27/06/26  41.6
-NOYERS_SAPC    27/06/26  41.2
-ST ANDRE       27/06/26  40.9
-ST DENIS LES S 24/06/26  40.9
-TONNERRE       27/06/26  40.7</code></pre>
+        <pre><code>&gt;&gt;&gt; r = extraire_donnees(
+...     "data/quotidien")
+&gt;&gt;&gt; len(r)
+14340
+&gt;&gt;&gt; r[0]
+{'DEPARTEMENT': '89',
+ 'NUM_POSTE': '89003001',
+ 'NOM_COMMUNE': 'AILLANT',
+ 'AAAAMMJJ': '20250101',
+ 'TX': '8.9'}</code></pre>
         <div>
           <h3>L'exécution</h3>
-          <p>Test sur la Yonne (89), une station par ligne : le record est de 41,6 °C à Chablis le 27 juin 2026. Quatre des cinq records tombent le même jour, ce qui correspond bien à un épisode de canicule. Le programme lit donc correctement les fichiers et compare les stations entre elles.</p>
+          <p>Test sur le fichier quotidien de la Yonne (2025-2026) : la fonction lit 14 340 relevés. Le premier est celui d'Aillant le 1<sup>er</sup> janvier 2025, avec une maximale de 8,9 °C, et le département « 89 » est bien déduit du numéro de station. Le séparateur et les noms de colonnes sont donc correctement pris en compte.</p>
         </div>
       </div>
     </section>
